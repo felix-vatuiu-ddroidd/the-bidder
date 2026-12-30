@@ -10,19 +10,24 @@ One job: find what an evaluator would mark down, and resolve it.
 - Working (this bid): `bids/{bid}/06_solution/prior-commitments.md`
 - Reference (every bid): `references/quality-checklist.md`
 - Reference (every bid), blank starters: `../../_templates/review-log.md`, `../../_templates/check.md`
+- Reference (every bid): `../../_shared/action-brief.md`
+- Reference (every bid), blank starter: `../../_templates/brief.md`
 
 Do NOT load: drafts, the solution's reasoning. The evaluator won't have them either.
 
 ## Process
 1. If a working input is missing, or the previous check did not pass, stop and say which.
-2. Each reviewer works alone against the requirements and quality checklist, and logs comments with a severity.
-3. The Bid Owner resolves each: changed (where) or not accepted (why).
-4. Make changes in `08_full-response/sections/`, then repeat its assemble and coverage steps and refresh the working document.
+2. Write `brief.md` and show it in the conversation, as `action-brief.md` says, telling each reviewer what to read and by when.
+3. Each reviewer works alone against the requirements and quality checklist, and logs comments with a severity.
+4. The Bid Owner resolves each: changed (where) or not accepted (why).
+5. Make changes in `08_full-response/sections/`, then repeat its assemble and coverage steps and refresh the working document.
+6. Rewrite `brief.md` for the final review meeting and show it.
 
 ## Outputs
 
 To `bids/{bid}/09_review/`:
 - `review-log.md`
+- `brief.md`: what the person needs to act on
 
 ## Check
 The final review meeting confirms that every comment has a resolution and agrees the exact version to submit. Record it in `check.md`, copied from `_templates/check.md`; first line `pass` or `fail: <why>`. Name the version and everyone who signed off. Final approval of the exact pack comes at stage 10.

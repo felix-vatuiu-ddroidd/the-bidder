@@ -12,6 +12,8 @@ One job: give every criterion a Pass, Fail or Unknown with evidence.
 - Reference (every bid): `../../_shared/technology-capability.md`
 - Reference (every bid): `../../_shared/evidence-rules.md`
 - Reference (every bid), blank starters: `../../_templates/qualification.md`
+- Reference (every bid): `../../_shared/action-brief.md`
+- Reference (every bid), blank starter: `../../_templates/brief.md`
 
 Do NOT load: the raw buyer pack (go back to 01 if something is missing), estimates.
 
@@ -21,12 +23,14 @@ Do NOT load: the raw buyer pack (go back to 01 if something is missing), estimat
 3. List each required technology and version, mandatory or preferred, and look it up in the capability list.
 4. For each Fail or Unknown, say what would change the verdict and log the question.
 5. Run `python _tools/bid.py qualify {bid}`.
+6. Write `brief.md` and show it in the conversation, as `action-brief.md` says.
 
 ## Outputs
 
 To `bids/{bid}/02_qualification/`:
 - `qualification.md`
 - `check.md` (written by the script; after an OR1 Clarify it also files that decision as `04_or1-decision/check-clarify-N.md`, so OR1 is due again)
+- `brief.md`: what the person needs to act on
 
 ## Check
 `_tools/bid.py qualify` confirms every criterion has a valid verdict with evidence, and writes `check.md`. A `pass` means the assessment is complete, not that the opportunity is good; its second line names the next stage.

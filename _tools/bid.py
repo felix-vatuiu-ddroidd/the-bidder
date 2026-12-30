@@ -7,6 +7,7 @@
     python _tools/bid.py assemble BID            stage 08: join the sections into response.md
     python _tools/bid.py coverage BID STAGE      requirement coverage for 07_draft or 08_full-response
     python _tools/bid.py freeze BID [--verify]   stage 10: fingerprint the pack, or verify it
+    python _tools/bid.py brief BID STAGE         check a stage's action brief and print it
     python _tools/bid.py contracts               every stage input is made by an earlier stage; context size
 
 qualify and coverage (08 only) write check.md. Exit code 1 means a check failed.
@@ -186,6 +187,9 @@ def status(bid=None):
             print("  next: answer the question, then rerun 02_qualification")
         elif following:
             print(f"  next: {following}")
+            waiting = folder / following / "brief.md"
+            if bid and waiting.is_file() and not re.match(r"(pass|fail)\b", first_line(folder / following / "check.md")):
+                print("\n" + read(waiting).strip())
         elif not (folder / "10_submission" / "receipt.md").is_file():
             print("  next: send the pack and save receipt.md")
         else:
@@ -313,6 +317,33 @@ def coverage(bid, stage):
     print(f"{len(problems)} gap(s). The mid-point checkpoint decides; check.md was not written.")
 
 
+def brief(bid, stage):
+    folder, problems = find(bid), []
+    if stage not in STAGES:
+        sys.exit("STAGE is one of: " + ", ".join(STAGES))
+    text = read(folder / stage / "brief.md").strip()
+    for part in ("**Your action:**", "**Who:**", "**By:**", "## What you need to know", "## How to answer", "**After a pass:**"):
+        if part not in text:
+            problems.append(f"no {part}")
+    if re.search(r"\{[^}]*\}", text):
+        problems.append("a {placeholder} is left")
+    words = len(text.split())
+    if words > 200:
+        problems.append(f"{words} words, limit 200")
+    points = re.findall(r"^\d+\. .+$", text.partition("## What you need to know")[2].partition("\n## ")[0], re.M)
+    if not 1 <= len(points) <= 5:
+        problems.append(f"{len(points)} points, need 1 to 5")
+    problems += [f"no source in brackets at the end: {p[:60]}" for p in points if not re.search(r"\([^()]+\)\.?$", p)]
+    others = [p for p in folder.rglob("*.md") if p.name != "brief.md"]
+    others.append(ROOT / "stages/02_qualification/references/qualification-criteria.md")
+    ids = re.compile(r"\b(?:R|Q|A|AM|F)-\d+\b")
+    known = {i for p in others for i in ids.findall(p.read_text(encoding="utf-8-sig"))}
+    problems += [f"{i} is not in this bid's files" for i in sorted(set(ids.findall(text)) - known)]
+    if problems:
+        sys.exit("\n".join(["fix the brief before showing it:"] + [f"  - {p}" for p in problems]))
+    print(text)
+
+
 def freeze(bid, verify=False):
     folder = find(bid) / "10_submission"
     files = sorted(p for p in (folder / "pack").rglob("*") if p.is_file())
@@ -350,6 +381,8 @@ def contracts():
         outputs = text.split("## Outputs")[1].split("## Check")[0]
         for p in re.findall(r"^- `([^`]+)`", outputs, re.M):
             made.add(f"{stage}/{p.split('/')[0] + '/' if '/' in p else p}")
+        if "- `brief.md`" not in outputs or "action-brief.md" not in inputs:
+            problems.append(f"{stage}: does not end with an action brief")
         made |= {f"{stage}/check.md", f"{stage}/"}
     for p in problems:
         print("  -", p)
@@ -360,7 +393,7 @@ def contracts():
 def main():
     a = sys.argv[1:]
     calls = {("new", 2): new, ("status", 1): status, ("status", 2): status, ("qualify", 2): qualify,
-             ("assemble", 2): assemble, ("coverage", 3): coverage, ("freeze", 2): freeze, ("contracts", 1): contracts}
+             ("assemble", 2): assemble, ("coverage", 3): coverage, ("brief", 3): brief, ("freeze", 2): freeze, ("contracts", 1): contracts}
     if a[:1] == ["freeze"] and a[2:] == ["--verify"]:
         return freeze(a[1], True)
     if not a or (a[0], len(a)) not in calls:

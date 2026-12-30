@@ -13,6 +13,8 @@ One job: consolidate the evidence into a report the OR1 group can decide on.
 - Reference (every bid): `../../_shared/roles-and-checks.md`
 - Reference (every bid): `../02_qualification/references/qualification-criteria.md` (F-09 and its notes)
 - Reference (every bid), blank starters: `../../_templates/or1-assessment.md`, `../../_templates/or1-decision.md`
+- Reference (every bid): `../../_shared/action-brief.md`
+- Reference (every bid), blank starter: `../../_templates/brief.md`
 
 Do NOT load: the raw buyer pack, other bids' assessments.
 
@@ -22,12 +24,14 @@ Do NOT load: the raw buyer pack, other bids' assessments.
 3. Link the commercial range if Commercial supplied one. Never derive a value or margin. Compare the deal value with the F-09 threshold; below it, name the exception that applies or say none does.
 4. Write the case against, whatever the recommendation.
 5. Recommend Bid, Clarify or No bid. If one fact would change the answer, recommend Clarify and name it.
+6. Write `brief.md` and show it in the conversation, as `action-brief.md` says.
 
 ## Outputs
 
 To `bids/{bid}/04_or1-decision/`:
 - `or1-assessment.md`: two pages at most
 - `check.md`: the decision, copied from `_templates/or1-decision.md`
+- `brief.md`: what the person needs to act on
 
 ## Check
 The OR1 group meets and decides. A person writes the decision in `check.md`: `pass: Bid`, `fail: Clarify` or `fail: No bid`, with the rationale. The agent never fills this in.

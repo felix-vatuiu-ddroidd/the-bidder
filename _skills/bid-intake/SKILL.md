@@ -65,14 +65,19 @@ It confirms the six files exist and parse, and that every requirement quote is o
 
 Don't write `check.md`, fill in `Verified by`, or start the next stage. A person has to compare the result with the buyer's documents, because nobody downstream will.
 
-Tell them, briefly and in plain words:
+Write the action brief, `BID/01_intake/brief.md`, following `WORKSPACE/_shared/action-brief.md`, then check it with the bid's folder name:
 
-1. the submission deadline, with its time zone or that none is stated
-2. anything that could stop the bid, and the most important questions
-3. any file you couldn't read, and any quote the check couldn't confirm
-4. where the files are, and to look at the dates first
-5. a request for the hours spent on intake so far, and by whom
-6. how to answer: "Passes, checked by NAME, I verified the dates", or what to fix
+```
+python "WORKSPACE/_tools/bid.py" brief 2027-01-contoso-portal 01_intake
+```
+
+Show them the whole brief it prints. Below it, in a line each, add only what applies:
+
+- any file you couldn't read, and any quote the check couldn't confirm, if not already in the brief
+- where the files are
+- a request for the hours spent on intake so far, and by whom
+
+They answer "Passes, checked by NAME, I verified the dates", or say what to fix. Use that as the brief's Pass wording.
 
 In a hosted chat the disk is temporary: zip the whole `WORKSPACE` folder and give it to them to save in approved storage. To continue in a later chat they attach that zip; unzip it and work from its `AGENTS.md`. Buyer documents are confidential, so don't publish them or send them to any other service.
 

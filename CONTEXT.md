@@ -17,6 +17,8 @@ OR1 (01 to 04): capture it, qualify it, size it, decide. OR2 (05 to 10): plan it
 
 "Process doc" is *ddroidd new business, lead generation and RFPs*; its location is in the [questionnaire](setup/questionnaire.md), row 8. Lead generation (section 1) and OR3 (section 4) are not stages here: after submission the bid record keeps only the outcome.
 
+Every stage ends by showing the person a short [action brief](_shared/action-brief.md): what to do, the few facts that matter, how to answer. It stays beside the outputs as `brief.md`.
+
 Two branches, both decided by a file a person can read:
 - `02_qualification` with a mandatory Fail or Unknown skips `03_rom` and goes to `04_or1-decision` (Diagram 2).
 - OR1 Clarify returns to `02_qualification` once the answer is in, then to OR1 again; No bid closes the record.
