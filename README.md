@@ -65,18 +65,22 @@ The person handling intake runs the assessment until the OR1 decision. After **B
 
 ## Start or resume a bid
 
-Before the first live bid, complete the [setup questionnaire](setup/questionnaire.md). It covers qualification rules, reviewers and backups, and approved storage. **Keep buyer files and bid outputs out of Git.** The repository ignores `bids/`.
+Use the chat window to start or resume a bid. The agent manages the files and runs the checks in the background. You review the results and make decisions in chat.
 
-Run the commands from the repository root with Python 3. The [bid tool](_tools/bid.py) uses the standard library. Replace the example folder name with your bid ID.
+**Before the first live bid**, ask the agent to walk you through the [setup questionnaire](setup/questionnaire.md). Agree on qualification rules, reviewers, backups and approved storage. Confidential bid files stay out of Git.
 
-```sh
-python _tools/bid.py new 2027-01-buyer-topic
-```
+### Start a new bid
 
-Put the original files in `bids/2027-01-buyer-topic/00_buyer-pack/` and follow [01 Intake](stages/01_intake/CONTEXT.md). For an existing bid, start here instead.
+Attach the buyer's documents or tell the agent where to find them in approved storage.
 
-```sh
-python _tools/bid.py status 2027-01-buyer-topic
-```
+> Start a new bid for Acme's payroll system using the attached RFP and appendices.
 
-Read the pending brief and the bid's `CONTEXT.md`. The [workspace guide](AGENTS.md) maps events to actions. The [pipeline reference](CONTEXT.md) lists all ten contracts and explains how to change the workspace.
+The agent creates the bid record, extracts requirements and deadlines, then shows the intake brief in chat. The verifier checks the dates and mandatory requirements against the original documents before qualification begins.
+
+### Resume an existing bid
+
+Give the buyer's name and project, or use the bid ID if you know it.
+
+> Pick up the Acme payroll bid. Where did we leave off, and who needs to do what next?
+
+The agent checks the bid record, summarises progress and shows any pending brief. If a check is waiting for someone, the agent explains what that person needs to verify or decide before work can continue.
