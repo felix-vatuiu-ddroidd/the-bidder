@@ -4,8 +4,8 @@ Pointers only. Open the one item a section needs, never the whole library.
 
 | Source | Location | Use for |
 |---|---|---|
-| Technical playbook and components | [Reusable Components v4](<../../Reusable Components/v4/README.md>), beside this workspace - confirm | approach sections |
-| Other suppliers' winning public bids | `../../Winning bids research/`, relative to this file - confirm | structure and evidence only; never copy wording |
+| Technical playbook and components | [Reusable Components v4](<../../architecture/repo/architecture/Reusable Components/v4/README.md>), in the architecture repository - confirm | approach sections |
+| Other suppliers' winning public bids | `../../architecture/repo/architecture/Winning bids research/`, relative to this file - confirm | structure and evidence only; never copy wording |
 | Previous bids | OneDrive, "RFP Experimentations - Documents" - confirm | precedent, commitments to the same buyer |
 | Case studies | `TO AGREE` | proof |
 | CVs and role profiles | `TO AGREE` | team sections |

@@ -34,6 +34,7 @@ Product (per bid): `bids/{bid}/`, whose folders carry the stage names.
 
 1. Edit the contract, rule or template. A fact has one home: link to it, don't copy it.
 2. Run `python _tools/bid.py contracts` and `python _tools/links.py`.
-3. Commit. Each bid records the version it started on.
+3. Run `python _tools/build_skill.py`, then upload or install the skill again: copies outside this folder do not update themselves.
+4. Commit. Each bid records the version it started on.
 
 To test repeatability (2.8), create a second record for the same RFP, run 01 to 04 without looking at the first, and compare requirements, verdicts, assumptions and completeness. Expect comparable evidence and decisions, not identical estimates.

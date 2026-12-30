@@ -1,3 +1,5 @@
 # Buyer documents and live bids are confidential (process doc 2.9): never in the tooling repository.
 /bids
 __pycache__/
+# Built by _tools/build_skill.py
+/_skills/dist

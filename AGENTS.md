@@ -11,6 +11,7 @@ Turns a published or invited RFP into an OR1 decision and, on Bid, a submitted r
 | `_shared/` | rules used by several stages |
 | `_templates/` | blank starters: every output starts as a copy |
 | `_tools/` | `bid.py` (new, status, checks), `links.py`, `index.py` |
+| `_skills/` | `bid-intake`, the first stage as an installable skill; built by `_tools/build_skill.py` |
 | `setup/` | the decisions to agree before the first live bid |
 
 `{bid}` in any path is the bid's folder name, e.g. `2027-01-buyer-topic`.

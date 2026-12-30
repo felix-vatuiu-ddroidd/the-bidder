@@ -99,6 +99,10 @@ def index():
 
 def version():
     """Last commit that touched this workspace, not the whole repository; -dirty if it has changed since."""
+    stamp = ROOT / "_tools" / "VERSION"  # only in a copy unpacked from the skill
+    if stamp.is_file():
+        return stamp.read_text(encoding="utf-8").strip()
+
     def git(*args):
         return subprocess.run(["git", *args, "--", "."], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     try:
