@@ -13,6 +13,7 @@ The process doc leaves these open. Until a row is answered, its file says `TO AG
 | 6 | Response voice: confirm the starting rules | `_shared/response-rules.md` | 3.3 | 07 |
 | 7 | Approved storage for `bids/` | below | 2.9 | first live bid |
 | 8 | Where the process doc lives, so its section numbers can be looked up | below | - | nothing |
+| 9 | Which Dynamics 365 Sales columns hold the bid, and who owns them | [dynamics-fields](dynamics-fields.md) | Supporting the process | the Dynamics connector |
 
 ## Storage for `bids/`
 

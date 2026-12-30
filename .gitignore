@@ -3,3 +3,5 @@
 __pycache__/
 # Built by _tools/build_skill.py
 /_skills/dist
+# Form copies kept by _tools/dynamics_setup.py
+/setup/dynamics-backup
